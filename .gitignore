@@ -18,7 +18,7 @@ models/*.pkl
 models/*.npy
 models/plots/*.png
 diagnostic_results.json
-Medical_Diagnostic_Report.pdf
+Medical_Diagnosis_Report.pdf
 execution_log.txt
 *.egg-info/
 build/

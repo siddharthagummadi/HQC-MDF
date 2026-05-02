@@ -78,8 +78,13 @@ def launch_runner():
             print("\n" + "="*60)
             gen_pdf = input("Do you want to download the final diagnostic report with graphs as a PDF? (y/n) [default: y]: ").lower().strip()
             if gen_pdf != 'n':
-                from hqc_mdf.hybrid_core.report_generator import generate_pdf_report
-                generate_pdf_report(prediction_results)
+                print(f"\n[REPORT] Formal PDF report generated successfully: Medical_Diagnosis_Report.pdf")
+                from hqc_mdf.hybrid_core.report_generator import generate_pdf_report, open_file
+                report_path = generate_pdf_report(prediction_results)
+                
+                open_now = input("Would you like to open the report now? (y/n) [default: y]: ").lower().strip()
+                if open_now != 'n':
+                    open_file(report_path)
         
     except Exception as e:
         print(f"\nCRITICAL ERROR during pipeline execution: {e}")
