@@ -22,7 +22,7 @@ class DiagnosticReport(FPDF):
         self.set_text_color(128)
         self.cell(0, 10, f'Page {self.page_no()} | Confidential Medical Diagnostic Document', border=0, align='C')
 
-def generate_pdf_report(prediction_data, output_path="Medical_Diagnosis_Report.pdf"):
+def generate_pdf_report(prediction_data, output_path="Medical_Diagnostic_Report.pdf"):
     """
     Generates a polished PDF report combining benchmarks, visuals, and prediction results.
     """
@@ -126,16 +126,23 @@ def generate_pdf_report(prediction_data, output_path="Medical_Diagnosis_Report.p
 
 def open_file(filepath):
     """
-    Opens a file using the system's default application.
+    Opens a file using the system's default application with absolute path resolution.
     """
     try:
+        abs_path = os.path.abspath(filepath)
+        if not os.path.exists(abs_path):
+            print(f"[ERROR] Cannot open report: File not found at {abs_path}")
+            return False
+
+        print(f"[PROCESS] Opening report: {abs_path}")
+        
         if platform.system() == 'Windows':
-            os.startfile(filepath)
+            os.startfile(abs_path)
         elif platform.system() == 'Darwin': # macOS
-            subprocess.call(['open', filepath])
+            subprocess.call(['open', abs_path])
         else: # Linux
-            subprocess.call(['xdg-open', filepath])
+            subprocess.call(['xdg-open', abs_path])
         return True
     except Exception as e:
-        print(f"[ERROR] Could not open file {filepath}: {e}")
+        print(f"[ERROR] Unexpected failure while opening {filepath}: {e}")
         return False
